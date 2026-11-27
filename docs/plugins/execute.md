@@ -17,7 +17,7 @@ Enable the plugin in the Plugins menu in Preferences.
 
 The events Torrent Complete and Torrent Added can be selected and the full path to the script entered (e.g. /home/user/execute_script)
 
-![](http://forum.deluge-torrent.org/download/file.php?id=3263)
+![](https://forum.deluge-torrent.org/download/file.php?id=3263)
 
 Make sure the script is set to executable: 
 
