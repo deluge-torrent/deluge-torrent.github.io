@@ -17,7 +17,6 @@ set -euo pipefail
 url="${DEPLOY_URL:-https://github.com/deluge-torrent/deluge-torrent.github.io/releases/latest/download}"
 
 work="$(mktemp -d)"
-trap 'rm -rf "$work"' EXIT
 
 curl -fsSL --retry 3 -o "$work/site.tar.gz" "$url/site.tar.gz"
 curl -fsSL --retry 3 -o "$work/site.tar.gz.sha256" "$url/site.tar.gz.sha256"
@@ -28,7 +27,7 @@ tar -xzf "$work/site.tar.gz" -C "$work/site" --no-same-owner
 [ -f "$work/site/index.html" ] || { echo "The build has no index.html." >&2; exit 1; }
 
 # Compare by checksum, never delete, skip certbot's directory, force readable modes.
-options=(-rlptcv --itemize-changes --exclude='.well-known/' --chmod=D755,F644)
+options=(-rlpcv --itemize-changes --exclude='.well-known/' --chmod=D755,F644)
 if [ "${1:-}" != "--go" ]; then
     echo "Dry run: nothing is changed. Use --go to deploy."
     rsync "${options[@]}" --dry-run "$work/site/" "$DEPLOY_WEBROOT/"
