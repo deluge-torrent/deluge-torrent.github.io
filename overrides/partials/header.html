@@ -9,14 +9,14 @@
   </div>
 
   <div class="deluge-navbar">
-    <div class="icon-bar" onclick="menus-show()">
+    <div class="icon-bar" onclick="show_nav_menu()">
       <i></i>
       <i></i>
       <i></i>
     </div>
 
     <ul id="deluge-nav-lists">
-      <li class="close"><span onclick="menus-hide()">×</span></li>
+      <li class="close"><span onclick="hide_nav_menu()">×</span></li>
       <li>
         <a href="/download">Download</a>
       </li>
@@ -32,3 +32,4 @@
     </ul>
   </div>
 </div>
+<script src="{{ 'assets/javascript/deluge_nav.js' | url }}" defer></script>
