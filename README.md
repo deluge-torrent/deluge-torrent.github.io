@@ -82,8 +82,3 @@ verify network connectivity.
 
 - test-port.php
 - test_port.php
-
-### Http Downloader
-
-For unit testing purposes there is a `httpdownloader.php` to test
-downloading different types of files.
