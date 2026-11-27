@@ -17,6 +17,7 @@ plugins:
   - search
   - awesome-pages
 markdown_extensions:
+  - attr_list
   - pymdownx.magiclink
 extra_css:
   - stylesheets/deluge_stormy_day.css
