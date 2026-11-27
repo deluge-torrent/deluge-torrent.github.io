@@ -1,16 +1,17 @@
 name: Release
 
-# Pushing a tag named deploy-* builds the site for deluge-torrent.org and
+# Run manually from the Actions tab: builds the site for deluge-torrent.org and
 # publishes it as a release. The web host downloads the latest release.
 on:
-  push:
-    tags: ["deploy-*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
   release:
+    # Only release what is on main.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,6 +36,9 @@ jobs:
       - run: |
           tar -czf site.tar.gz -C site .
           sha256sum site.tar.gz > site.tar.gz.sha256
-      - run: gh release create "$GITHUB_REF_NAME" site.tar.gz site.tar.gz.sha256 --title "$GITHUB_REF_NAME" --notes "Site build for deluge-torrent.org"
+      - run: |
+          tag="deploy-$(date -u +%Y-%m-%d-%H%M)"
+          gh release create "$tag" site.tar.gz site.tar.gz.sha256 \
+            --target "$GITHUB_SHA" --title "$tag" --notes "Site build for deluge-torrent.org"
         env:
           GH_TOKEN: ${{ github.token }}
