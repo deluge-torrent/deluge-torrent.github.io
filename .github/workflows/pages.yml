@@ -26,6 +26,7 @@ jobs:
       - run: mkdocs build
         env:
           NO_MKDOCS_2_WARNING: "1"
+          SITE_URL: https://deluge-torrent.github.io
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

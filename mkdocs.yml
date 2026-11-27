@@ -1,5 +1,5 @@
 site_name: Deluge
-site_url: https://deluge-torrent.org
+site_url: !ENV [SITE_URL, 'https://deluge-torrent.org']
 theme:
   name: material
   logo: assets/deluge_logo.png
