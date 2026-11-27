@@ -1,0 +1,40 @@
+name: Release
+
+# Pushing a tag named deploy-* builds the site for deluge-torrent.org and
+# publishes it as a release. The web host downloads the latest release.
+on:
+  push:
+    tags: ["deploy-*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install mkdocs-material mkdocs-awesome-pages-plugin
+      # SITE_URL is not set here, so the pages use the URL from mkdocs.yml.
+      - run: mkdocs build
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+      # Add the hand-maintained files (.htaccess, the PHP endpoints, the shared
+      # header assets). A path that exists in both places is an error.
+      - run: |
+          duplicates=$(comm -12 \
+            <(cd site && find . -type f | sort) \
+            <(cd deluge-torrent.org/htdocs && find . -type f | sort))
+          if [ -n "$duplicates" ]; then
+            echo "In both the build and htdocs/:"; echo "$duplicates"; exit 1
+          fi
+          cp -a deluge-torrent.org/htdocs/. site/
+      - run: |
+          tar -czf site.tar.gz -C site .
+          sha256sum site.tar.gz > site.tar.gz.sha256
+      - run: gh release create "$GITHUB_REF_NAME" site.tar.gz site.tar.gz.sha256 --title "$GITHUB_REF_NAME" --notes "Site build for deluge-torrent.org"
+        env:
+          GH_TOKEN: ${{ github.token }}
