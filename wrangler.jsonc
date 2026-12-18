@@ -1,0 +1,22 @@
+{
+  "name": "deluge-torrent-github-io",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-18",
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.01
+    }
+  },
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/test_port.php", "/test-port.php"]
+  }
+}
