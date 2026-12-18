@@ -2,6 +2,9 @@
   "name": "deluge-torrent-github-io",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-18",
+  "build": {
+    "command": "bash scripts/build-cloudflare.sh"
+  },
   "observability": {
     "enabled": true,
     "logs": {
